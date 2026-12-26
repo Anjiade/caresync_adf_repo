@@ -1,0 +1,10 @@
+{
+	"name": "LS_AzureKeyVault_Databeli",
+	"properties": {
+		"annotations": [],
+		"type": "AzureKeyVault",
+		"typeProperties": {
+			"baseUrl": "https://caresync-postsql-keyvaul.vault.azure.net/"
+		}
+	}
+}
