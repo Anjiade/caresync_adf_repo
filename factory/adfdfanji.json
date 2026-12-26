@@ -1,0 +1,16 @@
+{
+	"name": "adfdfanji",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "australiaeast",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "3620302c-bcd0-439d-9ebf-13a78dcc5a48",
+		"tenantId": "22fc7f83-598f-4163-ab06-ee49659c04cf"
+	}
+}

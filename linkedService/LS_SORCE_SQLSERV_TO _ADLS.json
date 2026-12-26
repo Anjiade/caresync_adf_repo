@@ -1,0 +1,21 @@
+{
+	"name": "LS_SORCE_SQLSERV_TO _ADLS",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "SqlServer",
+		"typeProperties": {
+			"server": "ARUN\\SQLEXPRESS",
+			"database": "VBIQ1",
+			"encrypt": "optional",
+			"trustServerCertificate": false,
+			"authenticationType": "SQL",
+			"userName": "Anji",
+			"encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiIxMTFmNjYwNC01OWE2LTRjYTctYTI0MS1kNjA3NzI2MDRkZjIiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
+		},
+		"connectVia": {
+			"referenceName": "integrationRuntime2",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}

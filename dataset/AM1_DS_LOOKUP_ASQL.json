@@ -1,0 +1,13 @@
+{
+	"name": "AM1_DS_LOOKUP_ASQL",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AM1_LS_LOOKUP_ASQL_CONNECTION",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": []
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

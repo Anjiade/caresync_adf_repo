@@ -1,0 +1,22 @@
+{
+	"name": "VB1_LS_LOOKUP_SQLSERV_CNNECT",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"description": "GJJ",
+		"annotations": [],
+		"type": "SqlServer",
+		"typeProperties": {
+			"server": "ARUN\\SQLEXPRESS",
+			"database": "VBPROJ1",
+			"encrypt": "optional",
+			"trustServerCertificate": false,
+			"authenticationType": "SQL",
+			"userName": "Anji",
+			"encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiI2MWFkMjEzZC02NDdiLTQzZDctYTMyYi00NzA4YTg1MTY0NTEiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
+		},
+		"connectVia": {
+			"referenceName": "integrationRuntime2",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}

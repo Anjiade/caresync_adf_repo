@@ -1,0 +1,6 @@
+{
+	"name": "VB1integrationRuntime3",
+	"properties": {
+		"type": "SelfHosted"
+	}
+}

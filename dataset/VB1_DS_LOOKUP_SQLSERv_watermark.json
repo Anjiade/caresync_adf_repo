@@ -1,0 +1,13 @@
+{
+	"name": "VB1_DS_LOOKUP_SQLSERv_watermark",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "VB1_LS_LOOKUP_SQLSERV_CNNECT",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": []
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

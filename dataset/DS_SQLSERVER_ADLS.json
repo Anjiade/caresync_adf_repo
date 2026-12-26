@@ -1,0 +1,13 @@
+{
+	"name": "DS_SQLSERVER_ADLS",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_SRC_SQL_SERVER",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": []
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

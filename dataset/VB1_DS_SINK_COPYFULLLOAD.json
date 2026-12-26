@@ -1,0 +1,30 @@
+{
+	"name": "VB1_DS_SINK_COPYFULLLOAD",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "VB1_LS_SINK_COPYFULLLOAD",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"TableName": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": {
+					"value": "@dataset().TableName",
+					"type": "Expression"
+				},
+				"folderPath": "VBPROJ1",
+				"fileSystem": "bronze"
+			},
+			"compressionCodec": "snappy"
+		},
+		"schema": []
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

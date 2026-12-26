@@ -1,0 +1,31 @@
+{
+	"name": "VB1_DS_COPY_FULLTAB_SqlServerTable1",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "VB1_lS_COPY_FULLTAB_SqlServerTable1",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"SchemaName": {
+				"type": "string"
+			},
+			"TableName": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": {
+				"value": "@dataset().SchemaName",
+				"type": "Expression"
+			},
+			"table": {
+				"value": "@dataset().TableName",
+				"type": "Expression"
+			}
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}
