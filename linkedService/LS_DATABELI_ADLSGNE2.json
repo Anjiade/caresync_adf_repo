@@ -1,0 +1,10 @@
+{
+	"name": "LS_DATABELI_ADLSGNE2",
+	"properties": {
+		"annotations": [],
+		"type": "AzureBlobFS",
+		"typeProperties": {
+			"url": "https://stgcaresyncproject.dfs.core.windows.net/"
+		}
+	}
+}
