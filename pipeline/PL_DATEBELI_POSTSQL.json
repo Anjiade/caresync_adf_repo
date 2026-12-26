@@ -1,0 +1,62 @@
+{
+	"name": "PL_DATEBELI_POSTSQL",
+	"properties": {
+		"activities": [
+			{
+				"name": "ACT_PL_DATEBELI_CPY_POSTSQL",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "PostgreSqlV2Source",
+						"query": "SELECT * FROM PUBIC.HOSPITALS",
+						"queryTimeout": "02:00:00"
+					},
+					"sink": {
+						"type": "ParquetSink",
+						"storeSettings": {
+							"type": "AzureBlobFSWriteSettings"
+						},
+						"formatSettings": {
+							"type": "ParquetWriteSettings"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "DS_DATEBELI_PostgreSqlTable_CPY",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "DS_DATEBELI_POSTSQL_TO_ADLSGEN2",
+						"type": "DatasetReference",
+						"parameters": {
+							"CONTAINER": "landing",
+							"FOLDER": "test"
+						}
+					}
+				]
+			}
+		],
+		"annotations": []
+	}
+}
