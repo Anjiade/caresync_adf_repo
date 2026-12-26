@@ -1,0 +1,23 @@
+{
+	"name": "LS_DATABELI_SQLSERVERAZURE",
+	"properties": {
+		"annotations": [],
+		"type": "AzureSqlDatabase",
+		"typeProperties": {
+			"server": "databeliserver.database.windows.net",
+			"database": "databelidatabase",
+			"encrypt": "mandatory",
+			"trustServerCertificate": false,
+			"authenticationType": "SQL",
+			"userName": "Anji",
+			"password": {
+				"type": "AzureKeyVaultSecret",
+				"store": {
+					"referenceName": "LS_AzureKeyVault_Databeli",
+					"type": "LinkedServiceReference"
+				},
+				"secretName": "databeliazuresql"
+			}
+		}
+	}
+}
