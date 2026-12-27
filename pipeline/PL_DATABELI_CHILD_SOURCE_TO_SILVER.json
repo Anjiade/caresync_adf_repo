@@ -113,7 +113,7 @@
 						"parameters": {
 							"CONTAINER": "landing",
 							"FOLDER": {
-								"value": "@concat(\n    activity('Lookup1').output.firstRow.source_sytem, \n     '/',\n    activity('Lookup1').output.firstRow.source_table_name\n    '/',\n    variables('start_time')\n\n\n)",
+								"value": "@concat(\n    activity('Lookup1').output.firstRow.source_system, \n     '/',\n    activity('Lookup1').output.firstRow.source_table_name,\n    '/',\n    variables('start_time')\n\n\n)",
 								"type": "Expression"
 							}
 						}
