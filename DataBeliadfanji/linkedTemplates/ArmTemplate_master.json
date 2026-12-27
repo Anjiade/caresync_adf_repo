@@ -1,0 +1,907 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "DataBeliadfanji"
+		},
+		"AM1_DS_COPY_SINK_ASQL_TO_ADLS_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'AM1_DS_COPY_SINK_ASQL_TO_ADLS'"
+		},
+		"AM1_LS_LOOKUP_ASQL_CONNECTION_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'AM1_LS_LOOKUP_ASQL_CONNECTION'"
+		},
+		"AM1_lS_COPY_SINK_ASQL_TO_ADLS_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'AM1_lS_COPY_SINK_ASQL_TO_ADLS'"
+		},
+		"AM2N_LSSOURCE_COPY_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'AM2N_LSSOURCE_COPY'"
+		},
+		"AM2_LS_LOOKUP_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'AM2_LS_LOOKUP'"
+		},
+		"AM2_LS_SINK_INTO_ADLS_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'AM2_LS_SINK_INTO_ADLS'"
+		},
+		"AM2_LS_SOURCE_FROM_ASQL_CONNECTION_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'AM2_LS_SOURCE_FROM_ASQL_CONNECTION'"
+		},
+		"AM3_LS_COPY_SINK_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'AM3_LS_COPY_SINK'"
+		},
+		"AM3_LS_COPY_SOURCE_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'AM3_LS_COPY_SOURCE'"
+		},
+		"AM3_LS_LOOKUP_ASQL_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'AM3_LS_LOOKUP_ASQL'"
+		},
+		"AM_LS_LOOKUP_ADLS_CONNECTION_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'AM_LS_LOOKUP_ADLS_CONNECTION'"
+		},
+		"AzureDataLakeStorage1_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'AzureDataLakeStorage1'"
+		},
+		"AzureDataLakeStorage2_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'AzureDataLakeStorage2'"
+		},
+		"AzureDataLakeStorage3_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'AzureDataLakeStorage3'"
+		},
+		"AzureDataLakeStorage4_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'AzureDataLakeStorage4'"
+		},
+		"AzureSqlDatabase1_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'AzureSqlDatabase1'"
+		},
+		"LS_AM_CONNECTION_ADLSGEN2_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_AM_CONNECTION_ADLSGEN2'"
+		},
+		"LS_AM_COONECT_ASQL_FORLOOKUP_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_AM_COONECT_ASQL_FORLOOKUP'"
+		},
+		"LS_CPY_SORCE_ASQL_TO_ADLS_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_CPY_SORCE_ASQL_TO_ADLS'"
+		},
+		"LS_LOOKUP_SQL_ADLS_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_LOOKUP_SQL_ADLS'"
+		},
+		"LS_SINK_SQLSERV_TO_ADLS_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_SINK_SQLSERV_TO_ADLS'"
+		},
+		"LS_SORCE_SQLSERV_TO _ADLS_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_SORCE_SQLSERV_TO _ADLS'"
+		},
+		"LS_SQLSERVER_DB_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_SQLSERVER_DB'"
+		},
+		"LS_SRC_SQL_SERVER_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_SRC_SQL_SERVER'"
+		},
+		"SqlServer1_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'SqlServer1'"
+		},
+		"VB1_DS_COPYFULL_ADLGEN_CSV_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'VB1_DS_COPYFULL_ADLGEN_CSV'"
+		},
+		"VB1_LS_LOOKUP_SQLSERV_CNNECT_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'VB1_LS_LOOKUP_SQLSERV_CNNECT'"
+		},
+		"VB1_LS_SINK_COPYFULLLOAD_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'VB1_LS_SINK_COPYFULLLOAD'"
+		},
+		"VB1_lS_CHILDLOOKUP_SQLSERVER_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'VB1_lS_CHILDLOOKUP_SQLSERVER'"
+		},
+		"VB1_lS_COPY_FULLTAB_SqlServerTable1_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'VB1_lS_COPY_FULLTAB_SqlServerTable1'"
+		},
+		"VB2_DS_SQLSEVER_MAXVLUE_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'VB2_DS_SQLSEVER_MAXVLUE'"
+		},
+		"VB2_LS_LOOKUP_SQLSERV_CONNECT_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'VB2_LS_LOOKUP_SQLSERV_CONNECT'"
+		},
+		"AM1_DS_COPY_SINK_ASQL_TO_ADLS_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail-server.database.windows.net"
+		},
+		"AM1_DS_COPY_SINK_ASQL_TO_ADLS_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail"
+		},
+		"AM1_DS_COPY_SINK_ASQL_TO_ADLS_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji123"
+		},
+		"AM1_LS_LOOKUP_ASQL_CONNECTION_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail-server.database.windows.net"
+		},
+		"AM1_LS_LOOKUP_ASQL_CONNECTION_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail"
+		},
+		"AM1_LS_LOOKUP_ASQL_CONNECTION_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji123"
+		},
+		"AM1_lS_COPY_SINK_ASQL_TO_ADLS_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://anjiadfprofstg.dfs.core.windows.net/"
+		},
+		"AM2N_LSSOURCE_COPY_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail-server.database.windows.net"
+		},
+		"AM2N_LSSOURCE_COPY_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail"
+		},
+		"AM2N_LSSOURCE_COPY_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji123"
+		},
+		"AM2_LS_LOOKUP_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail-server.database.windows.net"
+		},
+		"AM2_LS_LOOKUP_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail"
+		},
+		"AM2_LS_LOOKUP_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji123"
+		},
+		"AM2_LS_SINK_INTO_ADLS_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://anjiadfprofstg.dfs.core.windows.net/"
+		},
+		"AM2_LS_SOURCE_FROM_ASQL_CONNECTION_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail-server.database.windows.net"
+		},
+		"AM2_LS_SOURCE_FROM_ASQL_CONNECTION_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail"
+		},
+		"AM2_LS_SOURCE_FROM_ASQL_CONNECTION_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji123"
+		},
+		"AM3_LS_COPY_SINK_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://anjiadfprofstg.dfs.core.windows.net/"
+		},
+		"AM3_LS_COPY_SOURCE_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail-server.database.windows.net"
+		},
+		"AM3_LS_COPY_SOURCE_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail"
+		},
+		"AM3_LS_COPY_SOURCE_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji123"
+		},
+		"AM3_LS_LOOKUP_ASQL_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail-server.database.windows.net"
+		},
+		"AM3_LS_LOOKUP_ASQL_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail"
+		},
+		"AM3_LS_LOOKUP_ASQL_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji123"
+		},
+		"AM_LS_LOOKUP_ADLS_CONNECTION_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail-server.database.windows.net"
+		},
+		"AM_LS_LOOKUP_ADLS_CONNECTION_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail"
+		},
+		"AM_LS_LOOKUP_ADLS_CONNECTION_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji123"
+		},
+		"AzureDataLakeStorage1_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://anjiadfprofstg.dfs.core.windows.net/"
+		},
+		"AzureDataLakeStorage2_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://anjiadfprofstg.dfs.core.windows.net/"
+		},
+		"AzureDataLakeStorage3_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://anjiadfprofstg.dfs.core.windows.net/"
+		},
+		"AzureDataLakeStorage4_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://anjiadfprofstg.dfs.core.windows.net/"
+		},
+		"AzureSqlDatabase1_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail-server.database.windows.net"
+		},
+		"AzureSqlDatabase1_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail"
+		},
+		"AzureSqlDatabase1_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji123"
+		},
+		"HttpServer1_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://raw.githubusercontent.com/"
+		},
+		"LS_AM_CONNECTION_ADLSGEN2_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://anjiadfprofstg.dfs.core.windows.net/"
+		},
+		"LS_AM_COONECT_ASQL_FORLOOKUP_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail-server.database.windows.net"
+		},
+		"LS_AM_COONECT_ASQL_FORLOOKUP_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail"
+		},
+		"LS_AM_COONECT_ASQL_FORLOOKUP_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji123"
+		},
+		"LS_AzureKeyVault_Databeli_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://caresync-postsql-keyvaul.vault.azure.net/"
+		},
+		"LS_CPY_SORCE_ASQL_TO_ADLS_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail-server.database.windows.net"
+		},
+		"LS_CPY_SORCE_ASQL_TO_ADLS_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail"
+		},
+		"LS_CPY_SORCE_ASQL_TO_ADLS_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji123"
+		},
+		"LS_DATABELI_ADLSGNE2_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://stgcaresyncproject.dfs.core.windows.net/"
+		},
+		"LS_DATABELI_PostgreSql_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "ep-lucky-surf-bsgdp284-pooler.c-7.ap-southeast-1.aws.neon.tech"
+		},
+		"LS_DATABELI_PostgreSql_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "neondb"
+		},
+		"LS_DATABELI_PostgreSql_properties_typeProperties_username": {
+			"type": "string",
+			"defaultValue": "neondb_owner"
+		},
+		"LS_DATABELI_SQLSERVERAZURE_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "databeliserver.database.windows.net"
+		},
+		"LS_DATABELI_SQLSERVERAZURE_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "databelidatabase"
+		},
+		"LS_DATABELI_SQLSERVERAZURE_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji"
+		},
+		"LS_LOOKUP_SQL_ADLS_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail-server.database.windows.net"
+		},
+		"LS_LOOKUP_SQL_ADLS_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail"
+		},
+		"LS_LOOKUP_SQL_ADLS_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji123"
+		},
+		"LS_SINK_SQLSERV_TO_ADLS_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://anjiadfprofstg.dfs.core.windows.net/"
+		},
+		"LS_SORCE_SQLSERV_TO _ADLS_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "ARUN\\SQLEXPRESS"
+		},
+		"LS_SORCE_SQLSERV_TO _ADLS_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "VBIQ1"
+		},
+		"LS_SORCE_SQLSERV_TO _ADLS_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji"
+		},
+		"LS_SQLSERVER_DB_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "ARUN\\SQLEXPRESS"
+		},
+		"LS_SQLSERVER_DB_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "VBIQ2"
+		},
+		"LS_SQLSERVER_DB_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Arun\\velpu"
+		},
+		"LS_SRC_SQL_SERVER_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "ARUN\\SQLEXPRESS"
+		},
+		"LS_SRC_SQL_SERVER_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "VBIQ1"
+		},
+		"LS_SRC_SQL_SERVER_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "ARUN\\velpu"
+		},
+		"SqlServer1_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "ARUN\\SQLEXPRESS"
+		},
+		"SqlServer1_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "VBIQ1"
+		},
+		"SqlServer1_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji"
+		},
+		"VB1_DS_COPYFULL_ADLGEN_CSV_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://anjiadfprofstg.dfs.core.windows.net/"
+		},
+		"VB1_LS_LOOKUP_SQLSERV_CNNECT_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "ARUN\\SQLEXPRESS"
+		},
+		"VB1_LS_LOOKUP_SQLSERV_CNNECT_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "VBPROJ1"
+		},
+		"VB1_LS_LOOKUP_SQLSERV_CNNECT_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji"
+		},
+		"VB1_LS_SINK_COPYFULLLOAD_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://anjiadfprofstg.dfs.core.windows.net/"
+		},
+		"VB1_lS_CHILDLOOKUP_SQLSERVER_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "ARUN\\SQLEXPRESS"
+		},
+		"VB1_lS_CHILDLOOKUP_SQLSERVER_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "VBPROJ1"
+		},
+		"VB1_lS_CHILDLOOKUP_SQLSERVER_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji"
+		},
+		"VB1_lS_COPY_FULLTAB_SqlServerTable1_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "ARUN\\SQLEXPRESS"
+		},
+		"VB1_lS_COPY_FULLTAB_SqlServerTable1_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "VBPROJ1"
+		},
+		"VB1_lS_COPY_FULLTAB_SqlServerTable1_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji"
+		},
+		"VB2_DS_SQLSEVER_MAXVLUE_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "ARUN\\SQLEXPRESS"
+		},
+		"VB2_DS_SQLSEVER_MAXVLUE_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "VBPROJ1"
+		},
+		"VB2_DS_SQLSEVER_MAXVLUE_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji"
+		},
+		"VB2_LS_LOOKUP_SQLSERV_CONNECT_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "ARUN\\SQLEXPRESS"
+		},
+		"VB2_LS_LOOKUP_SQLSERV_CONNECT_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "VBPROJ1"
+		},
+		"VB2_LS_LOOKUP_SQLSERV_CONNECT_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI to storage account containing linked ARM templates"
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Sas token to storage account containing linked ARM templates"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "DataBeliadfanji_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"AM1_DS_COPY_SINK_ASQL_TO_ADLS_password": {
+						"value": "[parameters('AM1_DS_COPY_SINK_ASQL_TO_ADLS_password')]"
+					},
+					"AM1_LS_LOOKUP_ASQL_CONNECTION_password": {
+						"value": "[parameters('AM1_LS_LOOKUP_ASQL_CONNECTION_password')]"
+					},
+					"AM1_lS_COPY_SINK_ASQL_TO_ADLS_accountKey": {
+						"value": "[parameters('AM1_lS_COPY_SINK_ASQL_TO_ADLS_accountKey')]"
+					},
+					"AM2N_LSSOURCE_COPY_password": {
+						"value": "[parameters('AM2N_LSSOURCE_COPY_password')]"
+					},
+					"AM2_LS_LOOKUP_password": {
+						"value": "[parameters('AM2_LS_LOOKUP_password')]"
+					},
+					"AM2_LS_SINK_INTO_ADLS_accountKey": {
+						"value": "[parameters('AM2_LS_SINK_INTO_ADLS_accountKey')]"
+					},
+					"AM2_LS_SOURCE_FROM_ASQL_CONNECTION_password": {
+						"value": "[parameters('AM2_LS_SOURCE_FROM_ASQL_CONNECTION_password')]"
+					},
+					"AM3_LS_COPY_SINK_accountKey": {
+						"value": "[parameters('AM3_LS_COPY_SINK_accountKey')]"
+					},
+					"AM3_LS_COPY_SOURCE_password": {
+						"value": "[parameters('AM3_LS_COPY_SOURCE_password')]"
+					},
+					"AM3_LS_LOOKUP_ASQL_password": {
+						"value": "[parameters('AM3_LS_LOOKUP_ASQL_password')]"
+					},
+					"AM_LS_LOOKUP_ADLS_CONNECTION_password": {
+						"value": "[parameters('AM_LS_LOOKUP_ADLS_CONNECTION_password')]"
+					},
+					"AzureDataLakeStorage1_accountKey": {
+						"value": "[parameters('AzureDataLakeStorage1_accountKey')]"
+					},
+					"AzureDataLakeStorage2_accountKey": {
+						"value": "[parameters('AzureDataLakeStorage2_accountKey')]"
+					},
+					"AzureDataLakeStorage3_accountKey": {
+						"value": "[parameters('AzureDataLakeStorage3_accountKey')]"
+					},
+					"AzureDataLakeStorage4_accountKey": {
+						"value": "[parameters('AzureDataLakeStorage4_accountKey')]"
+					},
+					"AzureSqlDatabase1_password": {
+						"value": "[parameters('AzureSqlDatabase1_password')]"
+					},
+					"LS_AM_CONNECTION_ADLSGEN2_accountKey": {
+						"value": "[parameters('LS_AM_CONNECTION_ADLSGEN2_accountKey')]"
+					},
+					"LS_AM_COONECT_ASQL_FORLOOKUP_password": {
+						"value": "[parameters('LS_AM_COONECT_ASQL_FORLOOKUP_password')]"
+					},
+					"AM1_DS_COPY_SINK_ASQL_TO_ADLS_properties_typeProperties_server": {
+						"value": "[parameters('AM1_DS_COPY_SINK_ASQL_TO_ADLS_properties_typeProperties_server')]"
+					},
+					"AM1_DS_COPY_SINK_ASQL_TO_ADLS_properties_typeProperties_database": {
+						"value": "[parameters('AM1_DS_COPY_SINK_ASQL_TO_ADLS_properties_typeProperties_database')]"
+					},
+					"AM1_DS_COPY_SINK_ASQL_TO_ADLS_properties_typeProperties_userName": {
+						"value": "[parameters('AM1_DS_COPY_SINK_ASQL_TO_ADLS_properties_typeProperties_userName')]"
+					},
+					"AM1_LS_LOOKUP_ASQL_CONNECTION_properties_typeProperties_server": {
+						"value": "[parameters('AM1_LS_LOOKUP_ASQL_CONNECTION_properties_typeProperties_server')]"
+					},
+					"AM1_LS_LOOKUP_ASQL_CONNECTION_properties_typeProperties_database": {
+						"value": "[parameters('AM1_LS_LOOKUP_ASQL_CONNECTION_properties_typeProperties_database')]"
+					},
+					"AM1_LS_LOOKUP_ASQL_CONNECTION_properties_typeProperties_userName": {
+						"value": "[parameters('AM1_LS_LOOKUP_ASQL_CONNECTION_properties_typeProperties_userName')]"
+					},
+					"AM1_lS_COPY_SINK_ASQL_TO_ADLS_properties_typeProperties_url": {
+						"value": "[parameters('AM1_lS_COPY_SINK_ASQL_TO_ADLS_properties_typeProperties_url')]"
+					},
+					"AM2N_LSSOURCE_COPY_properties_typeProperties_server": {
+						"value": "[parameters('AM2N_LSSOURCE_COPY_properties_typeProperties_server')]"
+					},
+					"AM2N_LSSOURCE_COPY_properties_typeProperties_database": {
+						"value": "[parameters('AM2N_LSSOURCE_COPY_properties_typeProperties_database')]"
+					},
+					"AM2N_LSSOURCE_COPY_properties_typeProperties_userName": {
+						"value": "[parameters('AM2N_LSSOURCE_COPY_properties_typeProperties_userName')]"
+					},
+					"AM2_LS_LOOKUP_properties_typeProperties_server": {
+						"value": "[parameters('AM2_LS_LOOKUP_properties_typeProperties_server')]"
+					},
+					"AM2_LS_LOOKUP_properties_typeProperties_database": {
+						"value": "[parameters('AM2_LS_LOOKUP_properties_typeProperties_database')]"
+					},
+					"AM2_LS_LOOKUP_properties_typeProperties_userName": {
+						"value": "[parameters('AM2_LS_LOOKUP_properties_typeProperties_userName')]"
+					},
+					"AM2_LS_SINK_INTO_ADLS_properties_typeProperties_url": {
+						"value": "[parameters('AM2_LS_SINK_INTO_ADLS_properties_typeProperties_url')]"
+					},
+					"AM2_LS_SOURCE_FROM_ASQL_CONNECTION_properties_typeProperties_server": {
+						"value": "[parameters('AM2_LS_SOURCE_FROM_ASQL_CONNECTION_properties_typeProperties_server')]"
+					},
+					"AM2_LS_SOURCE_FROM_ASQL_CONNECTION_properties_typeProperties_database": {
+						"value": "[parameters('AM2_LS_SOURCE_FROM_ASQL_CONNECTION_properties_typeProperties_database')]"
+					},
+					"AM2_LS_SOURCE_FROM_ASQL_CONNECTION_properties_typeProperties_userName": {
+						"value": "[parameters('AM2_LS_SOURCE_FROM_ASQL_CONNECTION_properties_typeProperties_userName')]"
+					},
+					"AM3_LS_COPY_SINK_properties_typeProperties_url": {
+						"value": "[parameters('AM3_LS_COPY_SINK_properties_typeProperties_url')]"
+					},
+					"AM3_LS_COPY_SOURCE_properties_typeProperties_server": {
+						"value": "[parameters('AM3_LS_COPY_SOURCE_properties_typeProperties_server')]"
+					},
+					"AM3_LS_COPY_SOURCE_properties_typeProperties_database": {
+						"value": "[parameters('AM3_LS_COPY_SOURCE_properties_typeProperties_database')]"
+					},
+					"AM3_LS_COPY_SOURCE_properties_typeProperties_userName": {
+						"value": "[parameters('AM3_LS_COPY_SOURCE_properties_typeProperties_userName')]"
+					},
+					"AM3_LS_LOOKUP_ASQL_properties_typeProperties_server": {
+						"value": "[parameters('AM3_LS_LOOKUP_ASQL_properties_typeProperties_server')]"
+					},
+					"AM3_LS_LOOKUP_ASQL_properties_typeProperties_database": {
+						"value": "[parameters('AM3_LS_LOOKUP_ASQL_properties_typeProperties_database')]"
+					},
+					"AM3_LS_LOOKUP_ASQL_properties_typeProperties_userName": {
+						"value": "[parameters('AM3_LS_LOOKUP_ASQL_properties_typeProperties_userName')]"
+					},
+					"AM_LS_LOOKUP_ADLS_CONNECTION_properties_typeProperties_server": {
+						"value": "[parameters('AM_LS_LOOKUP_ADLS_CONNECTION_properties_typeProperties_server')]"
+					},
+					"AM_LS_LOOKUP_ADLS_CONNECTION_properties_typeProperties_database": {
+						"value": "[parameters('AM_LS_LOOKUP_ADLS_CONNECTION_properties_typeProperties_database')]"
+					},
+					"AM_LS_LOOKUP_ADLS_CONNECTION_properties_typeProperties_userName": {
+						"value": "[parameters('AM_LS_LOOKUP_ADLS_CONNECTION_properties_typeProperties_userName')]"
+					},
+					"AzureDataLakeStorage1_properties_typeProperties_url": {
+						"value": "[parameters('AzureDataLakeStorage1_properties_typeProperties_url')]"
+					},
+					"AzureDataLakeStorage2_properties_typeProperties_url": {
+						"value": "[parameters('AzureDataLakeStorage2_properties_typeProperties_url')]"
+					},
+					"AzureDataLakeStorage3_properties_typeProperties_url": {
+						"value": "[parameters('AzureDataLakeStorage3_properties_typeProperties_url')]"
+					},
+					"AzureDataLakeStorage4_properties_typeProperties_url": {
+						"value": "[parameters('AzureDataLakeStorage4_properties_typeProperties_url')]"
+					},
+					"AzureSqlDatabase1_properties_typeProperties_server": {
+						"value": "[parameters('AzureSqlDatabase1_properties_typeProperties_server')]"
+					},
+					"AzureSqlDatabase1_properties_typeProperties_database": {
+						"value": "[parameters('AzureSqlDatabase1_properties_typeProperties_database')]"
+					},
+					"AzureSqlDatabase1_properties_typeProperties_userName": {
+						"value": "[parameters('AzureSqlDatabase1_properties_typeProperties_userName')]"
+					},
+					"HttpServer1_properties_typeProperties_url": {
+						"value": "[parameters('HttpServer1_properties_typeProperties_url')]"
+					},
+					"LS_AM_CONNECTION_ADLSGEN2_properties_typeProperties_url": {
+						"value": "[parameters('LS_AM_CONNECTION_ADLSGEN2_properties_typeProperties_url')]"
+					},
+					"LS_AM_COONECT_ASQL_FORLOOKUP_properties_typeProperties_server": {
+						"value": "[parameters('LS_AM_COONECT_ASQL_FORLOOKUP_properties_typeProperties_server')]"
+					},
+					"LS_AM_COONECT_ASQL_FORLOOKUP_properties_typeProperties_database": {
+						"value": "[parameters('LS_AM_COONECT_ASQL_FORLOOKUP_properties_typeProperties_database')]"
+					},
+					"LS_AM_COONECT_ASQL_FORLOOKUP_properties_typeProperties_userName": {
+						"value": "[parameters('LS_AM_COONECT_ASQL_FORLOOKUP_properties_typeProperties_userName')]"
+					},
+					"LS_AzureKeyVault_Databeli_properties_typeProperties_baseUrl": {
+						"value": "[parameters('LS_AzureKeyVault_Databeli_properties_typeProperties_baseUrl')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "DataBeliadfanji_ArmTemplate_1",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_1.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"LS_CPY_SORCE_ASQL_TO_ADLS_password": {
+						"value": "[parameters('LS_CPY_SORCE_ASQL_TO_ADLS_password')]"
+					},
+					"LS_LOOKUP_SQL_ADLS_password": {
+						"value": "[parameters('LS_LOOKUP_SQL_ADLS_password')]"
+					},
+					"LS_SINK_SQLSERV_TO_ADLS_accountKey": {
+						"value": "[parameters('LS_SINK_SQLSERV_TO_ADLS_accountKey')]"
+					},
+					"LS_SRC_SQL_SERVER_password": {
+						"value": "[parameters('LS_SRC_SQL_SERVER_password')]"
+					},
+					"VB1_DS_COPYFULL_ADLGEN_CSV_accountKey": {
+						"value": "[parameters('VB1_DS_COPYFULL_ADLGEN_CSV_accountKey')]"
+					},
+					"VB1_LS_SINK_COPYFULLLOAD_accountKey": {
+						"value": "[parameters('VB1_LS_SINK_COPYFULLLOAD_accountKey')]"
+					},
+					"LS_CPY_SORCE_ASQL_TO_ADLS_properties_typeProperties_server": {
+						"value": "[parameters('LS_CPY_SORCE_ASQL_TO_ADLS_properties_typeProperties_server')]"
+					},
+					"LS_CPY_SORCE_ASQL_TO_ADLS_properties_typeProperties_database": {
+						"value": "[parameters('LS_CPY_SORCE_ASQL_TO_ADLS_properties_typeProperties_database')]"
+					},
+					"LS_CPY_SORCE_ASQL_TO_ADLS_properties_typeProperties_userName": {
+						"value": "[parameters('LS_CPY_SORCE_ASQL_TO_ADLS_properties_typeProperties_userName')]"
+					},
+					"LS_DATABELI_ADLSGNE2_properties_typeProperties_url": {
+						"value": "[parameters('LS_DATABELI_ADLSGNE2_properties_typeProperties_url')]"
+					},
+					"LS_LOOKUP_SQL_ADLS_properties_typeProperties_server": {
+						"value": "[parameters('LS_LOOKUP_SQL_ADLS_properties_typeProperties_server')]"
+					},
+					"LS_LOOKUP_SQL_ADLS_properties_typeProperties_database": {
+						"value": "[parameters('LS_LOOKUP_SQL_ADLS_properties_typeProperties_database')]"
+					},
+					"LS_LOOKUP_SQL_ADLS_properties_typeProperties_userName": {
+						"value": "[parameters('LS_LOOKUP_SQL_ADLS_properties_typeProperties_userName')]"
+					},
+					"LS_SINK_SQLSERV_TO_ADLS_properties_typeProperties_url": {
+						"value": "[parameters('LS_SINK_SQLSERV_TO_ADLS_properties_typeProperties_url')]"
+					},
+					"LS_SRC_SQL_SERVER_properties_typeProperties_server": {
+						"value": "[parameters('LS_SRC_SQL_SERVER_properties_typeProperties_server')]"
+					},
+					"LS_SRC_SQL_SERVER_properties_typeProperties_database": {
+						"value": "[parameters('LS_SRC_SQL_SERVER_properties_typeProperties_database')]"
+					},
+					"LS_SRC_SQL_SERVER_properties_typeProperties_userName": {
+						"value": "[parameters('LS_SRC_SQL_SERVER_properties_typeProperties_userName')]"
+					},
+					"VB1_DS_COPYFULL_ADLGEN_CSV_properties_typeProperties_url": {
+						"value": "[parameters('VB1_DS_COPYFULL_ADLGEN_CSV_properties_typeProperties_url')]"
+					},
+					"VB1_LS_SINK_COPYFULLLOAD_properties_typeProperties_url": {
+						"value": "[parameters('VB1_LS_SINK_COPYFULLLOAD_properties_typeProperties_url')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'DataBeliadfanji_ArmTemplate_0')]"
+			]
+		},
+		{
+			"name": "DataBeliadfanji_ArmTemplate_2",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_2.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"LS_SORCE_SQLSERV_TO _ADLS_password": {
+						"value": "[parameters('LS_SORCE_SQLSERV_TO _ADLS_password')]"
+					},
+					"LS_SQLSERVER_DB_password": {
+						"value": "[parameters('LS_SQLSERVER_DB_password')]"
+					},
+					"SqlServer1_password": {
+						"value": "[parameters('SqlServer1_password')]"
+					},
+					"VB1_LS_LOOKUP_SQLSERV_CNNECT_password": {
+						"value": "[parameters('VB1_LS_LOOKUP_SQLSERV_CNNECT_password')]"
+					},
+					"VB1_lS_CHILDLOOKUP_SQLSERVER_password": {
+						"value": "[parameters('VB1_lS_CHILDLOOKUP_SQLSERVER_password')]"
+					},
+					"VB1_lS_COPY_FULLTAB_SqlServerTable1_password": {
+						"value": "[parameters('VB1_lS_COPY_FULLTAB_SqlServerTable1_password')]"
+					},
+					"LS_DATABELI_PostgreSql_properties_typeProperties_server": {
+						"value": "[parameters('LS_DATABELI_PostgreSql_properties_typeProperties_server')]"
+					},
+					"LS_DATABELI_PostgreSql_properties_typeProperties_database": {
+						"value": "[parameters('LS_DATABELI_PostgreSql_properties_typeProperties_database')]"
+					},
+					"LS_DATABELI_PostgreSql_properties_typeProperties_username": {
+						"value": "[parameters('LS_DATABELI_PostgreSql_properties_typeProperties_username')]"
+					},
+					"LS_DATABELI_SQLSERVERAZURE_properties_typeProperties_server": {
+						"value": "[parameters('LS_DATABELI_SQLSERVERAZURE_properties_typeProperties_server')]"
+					},
+					"LS_DATABELI_SQLSERVERAZURE_properties_typeProperties_database": {
+						"value": "[parameters('LS_DATABELI_SQLSERVERAZURE_properties_typeProperties_database')]"
+					},
+					"LS_DATABELI_SQLSERVERAZURE_properties_typeProperties_userName": {
+						"value": "[parameters('LS_DATABELI_SQLSERVERAZURE_properties_typeProperties_userName')]"
+					},
+					"LS_SORCE_SQLSERV_TO _ADLS_properties_typeProperties_server": {
+						"value": "[parameters('LS_SORCE_SQLSERV_TO _ADLS_properties_typeProperties_server')]"
+					},
+					"LS_SORCE_SQLSERV_TO _ADLS_properties_typeProperties_database": {
+						"value": "[parameters('LS_SORCE_SQLSERV_TO _ADLS_properties_typeProperties_database')]"
+					},
+					"LS_SORCE_SQLSERV_TO _ADLS_properties_typeProperties_userName": {
+						"value": "[parameters('LS_SORCE_SQLSERV_TO _ADLS_properties_typeProperties_userName')]"
+					},
+					"LS_SQLSERVER_DB_properties_typeProperties_server": {
+						"value": "[parameters('LS_SQLSERVER_DB_properties_typeProperties_server')]"
+					},
+					"LS_SQLSERVER_DB_properties_typeProperties_database": {
+						"value": "[parameters('LS_SQLSERVER_DB_properties_typeProperties_database')]"
+					},
+					"LS_SQLSERVER_DB_properties_typeProperties_userName": {
+						"value": "[parameters('LS_SQLSERVER_DB_properties_typeProperties_userName')]"
+					},
+					"SqlServer1_properties_typeProperties_server": {
+						"value": "[parameters('SqlServer1_properties_typeProperties_server')]"
+					},
+					"SqlServer1_properties_typeProperties_database": {
+						"value": "[parameters('SqlServer1_properties_typeProperties_database')]"
+					},
+					"SqlServer1_properties_typeProperties_userName": {
+						"value": "[parameters('SqlServer1_properties_typeProperties_userName')]"
+					},
+					"VB1_LS_LOOKUP_SQLSERV_CNNECT_properties_typeProperties_server": {
+						"value": "[parameters('VB1_LS_LOOKUP_SQLSERV_CNNECT_properties_typeProperties_server')]"
+					},
+					"VB1_LS_LOOKUP_SQLSERV_CNNECT_properties_typeProperties_database": {
+						"value": "[parameters('VB1_LS_LOOKUP_SQLSERV_CNNECT_properties_typeProperties_database')]"
+					},
+					"VB1_LS_LOOKUP_SQLSERV_CNNECT_properties_typeProperties_userName": {
+						"value": "[parameters('VB1_LS_LOOKUP_SQLSERV_CNNECT_properties_typeProperties_userName')]"
+					},
+					"VB1_lS_CHILDLOOKUP_SQLSERVER_properties_typeProperties_server": {
+						"value": "[parameters('VB1_lS_CHILDLOOKUP_SQLSERVER_properties_typeProperties_server')]"
+					},
+					"VB1_lS_CHILDLOOKUP_SQLSERVER_properties_typeProperties_database": {
+						"value": "[parameters('VB1_lS_CHILDLOOKUP_SQLSERVER_properties_typeProperties_database')]"
+					},
+					"VB1_lS_CHILDLOOKUP_SQLSERVER_properties_typeProperties_userName": {
+						"value": "[parameters('VB1_lS_CHILDLOOKUP_SQLSERVER_properties_typeProperties_userName')]"
+					},
+					"VB1_lS_COPY_FULLTAB_SqlServerTable1_properties_typeProperties_server": {
+						"value": "[parameters('VB1_lS_COPY_FULLTAB_SqlServerTable1_properties_typeProperties_server')]"
+					},
+					"VB1_lS_COPY_FULLTAB_SqlServerTable1_properties_typeProperties_database": {
+						"value": "[parameters('VB1_lS_COPY_FULLTAB_SqlServerTable1_properties_typeProperties_database')]"
+					},
+					"VB1_lS_COPY_FULLTAB_SqlServerTable1_properties_typeProperties_userName": {
+						"value": "[parameters('VB1_lS_COPY_FULLTAB_SqlServerTable1_properties_typeProperties_userName')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'DataBeliadfanji_ArmTemplate_1')]"
+			]
+		},
+		{
+			"name": "DataBeliadfanji_ArmTemplate_3",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_3.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"VB2_DS_SQLSEVER_MAXVLUE_password": {
+						"value": "[parameters('VB2_DS_SQLSEVER_MAXVLUE_password')]"
+					},
+					"VB2_LS_LOOKUP_SQLSERV_CONNECT_password": {
+						"value": "[parameters('VB2_LS_LOOKUP_SQLSERV_CONNECT_password')]"
+					},
+					"VB2_DS_SQLSEVER_MAXVLUE_properties_typeProperties_server": {
+						"value": "[parameters('VB2_DS_SQLSEVER_MAXVLUE_properties_typeProperties_server')]"
+					},
+					"VB2_DS_SQLSEVER_MAXVLUE_properties_typeProperties_database": {
+						"value": "[parameters('VB2_DS_SQLSEVER_MAXVLUE_properties_typeProperties_database')]"
+					},
+					"VB2_DS_SQLSEVER_MAXVLUE_properties_typeProperties_userName": {
+						"value": "[parameters('VB2_DS_SQLSEVER_MAXVLUE_properties_typeProperties_userName')]"
+					},
+					"VB2_LS_LOOKUP_SQLSERV_CONNECT_properties_typeProperties_server": {
+						"value": "[parameters('VB2_LS_LOOKUP_SQLSERV_CONNECT_properties_typeProperties_server')]"
+					},
+					"VB2_LS_LOOKUP_SQLSERV_CONNECT_properties_typeProperties_database": {
+						"value": "[parameters('VB2_LS_LOOKUP_SQLSERV_CONNECT_properties_typeProperties_database')]"
+					},
+					"VB2_LS_LOOKUP_SQLSERV_CONNECT_properties_typeProperties_userName": {
+						"value": "[parameters('VB2_LS_LOOKUP_SQLSERV_CONNECT_properties_typeProperties_userName')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'DataBeliadfanji_ArmTemplate_2')]"
+			]
+		}
+	]
+}

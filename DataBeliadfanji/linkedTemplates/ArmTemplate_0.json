@@ -1,0 +1,632 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "DataBeliadfanji"
+		},
+		"AM1_DS_COPY_SINK_ASQL_TO_ADLS_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'AM1_DS_COPY_SINK_ASQL_TO_ADLS'"
+		},
+		"AM1_LS_LOOKUP_ASQL_CONNECTION_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'AM1_LS_LOOKUP_ASQL_CONNECTION'"
+		},
+		"AM1_lS_COPY_SINK_ASQL_TO_ADLS_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'AM1_lS_COPY_SINK_ASQL_TO_ADLS'"
+		},
+		"AM2N_LSSOURCE_COPY_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'AM2N_LSSOURCE_COPY'"
+		},
+		"AM2_LS_LOOKUP_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'AM2_LS_LOOKUP'"
+		},
+		"AM2_LS_SINK_INTO_ADLS_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'AM2_LS_SINK_INTO_ADLS'"
+		},
+		"AM2_LS_SOURCE_FROM_ASQL_CONNECTION_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'AM2_LS_SOURCE_FROM_ASQL_CONNECTION'"
+		},
+		"AM3_LS_COPY_SINK_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'AM3_LS_COPY_SINK'"
+		},
+		"AM3_LS_COPY_SOURCE_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'AM3_LS_COPY_SOURCE'"
+		},
+		"AM3_LS_LOOKUP_ASQL_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'AM3_LS_LOOKUP_ASQL'"
+		},
+		"AM_LS_LOOKUP_ADLS_CONNECTION_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'AM_LS_LOOKUP_ADLS_CONNECTION'"
+		},
+		"AzureDataLakeStorage1_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'AzureDataLakeStorage1'"
+		},
+		"AzureDataLakeStorage2_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'AzureDataLakeStorage2'"
+		},
+		"AzureDataLakeStorage3_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'AzureDataLakeStorage3'"
+		},
+		"AzureDataLakeStorage4_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'AzureDataLakeStorage4'"
+		},
+		"AzureSqlDatabase1_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'AzureSqlDatabase1'"
+		},
+		"LS_AM_CONNECTION_ADLSGEN2_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_AM_CONNECTION_ADLSGEN2'"
+		},
+		"LS_AM_COONECT_ASQL_FORLOOKUP_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_AM_COONECT_ASQL_FORLOOKUP'"
+		},
+		"AM1_DS_COPY_SINK_ASQL_TO_ADLS_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail-server.database.windows.net"
+		},
+		"AM1_DS_COPY_SINK_ASQL_TO_ADLS_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail"
+		},
+		"AM1_DS_COPY_SINK_ASQL_TO_ADLS_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji123"
+		},
+		"AM1_LS_LOOKUP_ASQL_CONNECTION_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail-server.database.windows.net"
+		},
+		"AM1_LS_LOOKUP_ASQL_CONNECTION_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail"
+		},
+		"AM1_LS_LOOKUP_ASQL_CONNECTION_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji123"
+		},
+		"AM1_lS_COPY_SINK_ASQL_TO_ADLS_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://anjiadfprofstg.dfs.core.windows.net/"
+		},
+		"AM2N_LSSOURCE_COPY_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail-server.database.windows.net"
+		},
+		"AM2N_LSSOURCE_COPY_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail"
+		},
+		"AM2N_LSSOURCE_COPY_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji123"
+		},
+		"AM2_LS_LOOKUP_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail-server.database.windows.net"
+		},
+		"AM2_LS_LOOKUP_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail"
+		},
+		"AM2_LS_LOOKUP_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji123"
+		},
+		"AM2_LS_SINK_INTO_ADLS_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://anjiadfprofstg.dfs.core.windows.net/"
+		},
+		"AM2_LS_SOURCE_FROM_ASQL_CONNECTION_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail-server.database.windows.net"
+		},
+		"AM2_LS_SOURCE_FROM_ASQL_CONNECTION_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail"
+		},
+		"AM2_LS_SOURCE_FROM_ASQL_CONNECTION_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji123"
+		},
+		"AM3_LS_COPY_SINK_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://anjiadfprofstg.dfs.core.windows.net/"
+		},
+		"AM3_LS_COPY_SOURCE_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail-server.database.windows.net"
+		},
+		"AM3_LS_COPY_SOURCE_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail"
+		},
+		"AM3_LS_COPY_SOURCE_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji123"
+		},
+		"AM3_LS_LOOKUP_ASQL_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail-server.database.windows.net"
+		},
+		"AM3_LS_LOOKUP_ASQL_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail"
+		},
+		"AM3_LS_LOOKUP_ASQL_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji123"
+		},
+		"AM_LS_LOOKUP_ADLS_CONNECTION_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail-server.database.windows.net"
+		},
+		"AM_LS_LOOKUP_ADLS_CONNECTION_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail"
+		},
+		"AM_LS_LOOKUP_ADLS_CONNECTION_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji123"
+		},
+		"AzureDataLakeStorage1_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://anjiadfprofstg.dfs.core.windows.net/"
+		},
+		"AzureDataLakeStorage2_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://anjiadfprofstg.dfs.core.windows.net/"
+		},
+		"AzureDataLakeStorage3_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://anjiadfprofstg.dfs.core.windows.net/"
+		},
+		"AzureDataLakeStorage4_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://anjiadfprofstg.dfs.core.windows.net/"
+		},
+		"AzureSqlDatabase1_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail-server.database.windows.net"
+		},
+		"AzureSqlDatabase1_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail"
+		},
+		"AzureSqlDatabase1_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji123"
+		},
+		"HttpServer1_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://raw.githubusercontent.com/"
+		},
+		"LS_AM_CONNECTION_ADLSGEN2_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://anjiadfprofstg.dfs.core.windows.net/"
+		},
+		"LS_AM_COONECT_ASQL_FORLOOKUP_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail-server.database.windows.net"
+		},
+		"LS_AM_COONECT_ASQL_FORLOOKUP_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "pocdatabase-retail"
+		},
+		"LS_AM_COONECT_ASQL_FORLOOKUP_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Anji123"
+		},
+		"LS_AzureKeyVault_Databeli_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://caresync-postsql-keyvaul.vault.azure.net/"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "[concat(parameters('factoryName'), '/AM1_DS_COPY_SINK_ASQL_TO_ADLS')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureSqlDatabase",
+				"typeProperties": {
+					"server": "[parameters('AM1_DS_COPY_SINK_ASQL_TO_ADLS_properties_typeProperties_server')]",
+					"database": "[parameters('AM1_DS_COPY_SINK_ASQL_TO_ADLS_properties_typeProperties_database')]",
+					"encrypt": "mandatory",
+					"trustServerCertificate": false,
+					"authenticationType": "SQL",
+					"userName": "[parameters('AM1_DS_COPY_SINK_ASQL_TO_ADLS_properties_typeProperties_userName')]",
+					"password": {
+						"type": "SecureString",
+						"value": "[parameters('AM1_DS_COPY_SINK_ASQL_TO_ADLS_password')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/AM1_LS_LOOKUP_ASQL_CONNECTION')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureSqlDatabase",
+				"typeProperties": {
+					"server": "[parameters('AM1_LS_LOOKUP_ASQL_CONNECTION_properties_typeProperties_server')]",
+					"database": "[parameters('AM1_LS_LOOKUP_ASQL_CONNECTION_properties_typeProperties_database')]",
+					"encrypt": "mandatory",
+					"trustServerCertificate": false,
+					"authenticationType": "SQL",
+					"userName": "[parameters('AM1_LS_LOOKUP_ASQL_CONNECTION_properties_typeProperties_userName')]",
+					"password": {
+						"type": "SecureString",
+						"value": "[parameters('AM1_LS_LOOKUP_ASQL_CONNECTION_password')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/AM1_lS_COPY_SINK_ASQL_TO_ADLS')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobFS",
+				"typeProperties": {
+					"url": "[parameters('AM1_lS_COPY_SINK_ASQL_TO_ADLS_properties_typeProperties_url')]",
+					"accountKey": {
+						"type": "SecureString",
+						"value": "[parameters('AM1_lS_COPY_SINK_ASQL_TO_ADLS_accountKey')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/AM2N_LSSOURCE_COPY')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureSqlDatabase",
+				"typeProperties": {
+					"server": "[parameters('AM2N_LSSOURCE_COPY_properties_typeProperties_server')]",
+					"database": "[parameters('AM2N_LSSOURCE_COPY_properties_typeProperties_database')]",
+					"encrypt": "mandatory",
+					"trustServerCertificate": false,
+					"authenticationType": "SQL",
+					"userName": "[parameters('AM2N_LSSOURCE_COPY_properties_typeProperties_userName')]",
+					"password": {
+						"type": "SecureString",
+						"value": "[parameters('AM2N_LSSOURCE_COPY_password')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/AM2_LS_LOOKUP')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureSqlDatabase",
+				"typeProperties": {
+					"server": "[parameters('AM2_LS_LOOKUP_properties_typeProperties_server')]",
+					"database": "[parameters('AM2_LS_LOOKUP_properties_typeProperties_database')]",
+					"encrypt": "mandatory",
+					"trustServerCertificate": false,
+					"authenticationType": "SQL",
+					"userName": "[parameters('AM2_LS_LOOKUP_properties_typeProperties_userName')]",
+					"password": {
+						"type": "SecureString",
+						"value": "[parameters('AM2_LS_LOOKUP_password')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/AM2_LS_SINK_INTO_ADLS')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobFS",
+				"typeProperties": {
+					"url": "[parameters('AM2_LS_SINK_INTO_ADLS_properties_typeProperties_url')]",
+					"accountKey": {
+						"type": "SecureString",
+						"value": "[parameters('AM2_LS_SINK_INTO_ADLS_accountKey')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/AM2_LS_SOURCE_FROM_ASQL_CONNECTION')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureSqlDatabase",
+				"typeProperties": {
+					"server": "[parameters('AM2_LS_SOURCE_FROM_ASQL_CONNECTION_properties_typeProperties_server')]",
+					"database": "[parameters('AM2_LS_SOURCE_FROM_ASQL_CONNECTION_properties_typeProperties_database')]",
+					"encrypt": "mandatory",
+					"trustServerCertificate": false,
+					"authenticationType": "SQL",
+					"userName": "[parameters('AM2_LS_SOURCE_FROM_ASQL_CONNECTION_properties_typeProperties_userName')]",
+					"password": {
+						"type": "SecureString",
+						"value": "[parameters('AM2_LS_SOURCE_FROM_ASQL_CONNECTION_password')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/AM3_LS_COPY_SINK')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobFS",
+				"typeProperties": {
+					"url": "[parameters('AM3_LS_COPY_SINK_properties_typeProperties_url')]",
+					"accountKey": {
+						"type": "SecureString",
+						"value": "[parameters('AM3_LS_COPY_SINK_accountKey')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/AM3_LS_COPY_SOURCE')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureSqlDatabase",
+				"typeProperties": {
+					"server": "[parameters('AM3_LS_COPY_SOURCE_properties_typeProperties_server')]",
+					"database": "[parameters('AM3_LS_COPY_SOURCE_properties_typeProperties_database')]",
+					"encrypt": "mandatory",
+					"trustServerCertificate": false,
+					"authenticationType": "SQL",
+					"userName": "[parameters('AM3_LS_COPY_SOURCE_properties_typeProperties_userName')]",
+					"password": {
+						"type": "SecureString",
+						"value": "[parameters('AM3_LS_COPY_SOURCE_password')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/AM3_LS_LOOKUP_ASQL')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureSqlDatabase",
+				"typeProperties": {
+					"server": "[parameters('AM3_LS_LOOKUP_ASQL_properties_typeProperties_server')]",
+					"database": "[parameters('AM3_LS_LOOKUP_ASQL_properties_typeProperties_database')]",
+					"encrypt": "mandatory",
+					"trustServerCertificate": false,
+					"authenticationType": "SQL",
+					"userName": "[parameters('AM3_LS_LOOKUP_ASQL_properties_typeProperties_userName')]",
+					"password": {
+						"type": "SecureString",
+						"value": "[parameters('AM3_LS_LOOKUP_ASQL_password')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/AM_LS_LOOKUP_ADLS_CONNECTION')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureSqlDatabase",
+				"typeProperties": {
+					"server": "[parameters('AM_LS_LOOKUP_ADLS_CONNECTION_properties_typeProperties_server')]",
+					"database": "[parameters('AM_LS_LOOKUP_ADLS_CONNECTION_properties_typeProperties_database')]",
+					"encrypt": "mandatory",
+					"trustServerCertificate": false,
+					"authenticationType": "SQL",
+					"userName": "[parameters('AM_LS_LOOKUP_ADLS_CONNECTION_properties_typeProperties_userName')]",
+					"password": {
+						"type": "SecureString",
+						"value": "[parameters('AM_LS_LOOKUP_ADLS_CONNECTION_password')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/AzureDataLakeStorage1')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobFS",
+				"typeProperties": {
+					"url": "[parameters('AzureDataLakeStorage1_properties_typeProperties_url')]",
+					"accountKey": {
+						"type": "SecureString",
+						"value": "[parameters('AzureDataLakeStorage1_accountKey')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/AzureDataLakeStorage2')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobFS",
+				"typeProperties": {
+					"url": "[parameters('AzureDataLakeStorage2_properties_typeProperties_url')]",
+					"accountKey": {
+						"type": "SecureString",
+						"value": "[parameters('AzureDataLakeStorage2_accountKey')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/AzureDataLakeStorage3')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobFS",
+				"typeProperties": {
+					"url": "[parameters('AzureDataLakeStorage3_properties_typeProperties_url')]",
+					"accountKey": {
+						"type": "SecureString",
+						"value": "[parameters('AzureDataLakeStorage3_accountKey')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/AzureDataLakeStorage4')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobFS",
+				"typeProperties": {
+					"url": "[parameters('AzureDataLakeStorage4_properties_typeProperties_url')]",
+					"accountKey": {
+						"type": "SecureString",
+						"value": "[parameters('AzureDataLakeStorage4_accountKey')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/AzureSqlDatabase1')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureSqlDatabase",
+				"typeProperties": {
+					"server": "[parameters('AzureSqlDatabase1_properties_typeProperties_server')]",
+					"database": "[parameters('AzureSqlDatabase1_properties_typeProperties_database')]",
+					"encrypt": "mandatory",
+					"trustServerCertificate": false,
+					"authenticationType": "SQL",
+					"userName": "[parameters('AzureSqlDatabase1_properties_typeProperties_userName')]",
+					"password": {
+						"type": "SecureString",
+						"value": "[parameters('AzureSqlDatabase1_password')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/HttpServer1')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "HttpServer",
+				"typeProperties": {
+					"url": "[parameters('HttpServer1_properties_typeProperties_url')]",
+					"enableServerCertificateValidation": true,
+					"authenticationType": "Anonymous"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/LS_AM_CONNECTION_ADLSGEN2')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobFS",
+				"typeProperties": {
+					"url": "[parameters('LS_AM_CONNECTION_ADLSGEN2_properties_typeProperties_url')]",
+					"accountKey": {
+						"type": "SecureString",
+						"value": "[parameters('LS_AM_CONNECTION_ADLSGEN2_accountKey')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/LS_AM_COONECT_ASQL_FORLOOKUP')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureSqlDatabase",
+				"typeProperties": {
+					"server": "[parameters('LS_AM_COONECT_ASQL_FORLOOKUP_properties_typeProperties_server')]",
+					"database": "[parameters('LS_AM_COONECT_ASQL_FORLOOKUP_properties_typeProperties_database')]",
+					"encrypt": "mandatory",
+					"trustServerCertificate": false,
+					"authenticationType": "SQL",
+					"userName": "[parameters('LS_AM_COONECT_ASQL_FORLOOKUP_properties_typeProperties_userName')]",
+					"password": {
+						"type": "SecureString",
+						"value": "[parameters('LS_AM_COONECT_ASQL_FORLOOKUP_password')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/LS_AzureKeyVault_Databeli')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureKeyVault",
+				"typeProperties": {
+					"baseUrl": "[parameters('LS_AzureKeyVault_Databeli_properties_typeProperties_baseUrl')]"
+				}
+			},
+			"dependsOn": []
+		}
+	]
+}
