@@ -13,7 +13,7 @@
 				},
 				"secretName": "adb-token"
 			},
-			"newClusterNodeType": "Standard_D4s_v3",
+			"newClusterNodeType": "Standard_D4ds_v5",
 			"newClusterNumOfWorker": "1",
 			"newClusterSparkEnvVars": {
 				"PYSPARK_PYTHON": "/databricks/python3/bin/python3"
